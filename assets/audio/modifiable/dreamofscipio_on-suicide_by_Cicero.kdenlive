@@ -1169,7 +1169,7 @@
         "markers",
         "screengrab",
         "audiospectrum",
-        "clipmonitor",
+        "projectmonitor",
         "clip_properties",
         "notes_widget",
         "media_browser",
@@ -1196,7 +1196,7 @@
             "multiSplitterLayout": {
                 "frames": {
                     "4624": {
-                        "currentTabIndex": 1,
+                        "currentTabIndex": 0,
                         "dockWidgets": [
                             "clipmonitor",
                             "projectmonitor"
@@ -1210,7 +1210,7 @@
                         "id": "4624",
                         "isNull": false,
                         "mainWindowUniqueName": "KdenliveKDDock",
-                        "objectName": "projectmonitor",
+                        "objectName": "clipmonitor",
                         "options": 0
                     },
                     "4686": {
@@ -1346,11 +1346,11 @@
                                                     "y": 0
                                                 },
                                                 "maxSizeHint": {
-                                                    "height": 524315,
+                                                    "height": 524320,
                                                     "width": 524291
                                                 },
                                                 "minSize": {
-                                                    "height": 118,
+                                                    "height": 132,
                                                     "width": 208
                                                 },
                                                 "percentageWithinParent": 0.489766081871345
@@ -1522,6 +1522,25 @@
     ],
     "serializationVersion": 3
 }</property>
+  <property name="kdenlive:docproperties.rendercategory">audio</property>
+  <property name="kdenlive:docproperties.rendercustomquality">-1</property>
+  <property name="kdenlive:docproperties.renderendguide">-1</property>
+  <property name="kdenlive:docproperties.renderexportaudio">0</property>
+  <property name="kdenlive:docproperties.renderfullcolorrange">0</property>
+  <property name="kdenlive:docproperties.rendermode">0</property>
+  <property name="kdenlive:docproperties.renderplay">0</property>
+  <property name="kdenlive:docproperties.renderpreview">0</property>
+  <property name="kdenlive:docproperties.renderprofile">MP3</property>
+  <property name="kdenlive:docproperties.renderrescale">0</property>
+  <property name="kdenlive:docproperties.renderrescaleheight">960</property>
+  <property name="kdenlive:docproperties.renderrescalewidth">540</property>
+  <property name="kdenlive:docproperties.renderspeed">6</property>
+  <property name="kdenlive:docproperties.renderstartguide">-1</property>
+  <property name="kdenlive:docproperties.renderstemaudio">0</property>
+  <property name="kdenlive:docproperties.rendertcoverlay">0</property>
+  <property name="kdenlive:docproperties.rendertctype">-1</property>
+  <property name="kdenlive:docproperties.rendertwopass">0</property>
+  <property name="kdenlive:docproperties.renderurl">dreamofscipio_on-suicide_by_Cicero.mp3</property>
   <property name="xml_retain">1</property>
   <entry in="00:00:00.000" out="00:00:00.000" producer="{48232a3c-d013-4196-ad16-f6a5464c54e9}"/>
   <entry in="00:00:00.000" out="00:00:15.840" producer="chain5"/>
