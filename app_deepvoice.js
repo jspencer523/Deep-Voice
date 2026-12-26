@@ -36,6 +36,17 @@ const DEEPVOICE_DATA = {
       trending_rank: 3,
       readers_week: 892
     },
+    political_philosophy: {
+      id: 'politics',
+      name: 'Political Philosophy',
+      greek: 'πολιτική φιλοσοφία',
+
+      tagline: 'Views on running a state in an ethical and virtuous fashion.',
+      blurb: 'How to run a state.',
+      philosophers: ['plato', 'machiavelli '],
+      trending_rank: 2,
+      readers_week: 923
+    },
     historical_greece: {
       id: 'historical_greece',
       name: 'Greek Historical & Strategic Writing',
@@ -137,7 +148,43 @@ const DEEPVOICE_DATA = {
         },
         { id: 'republic', title: 'The Republic', greek: 'Πολιτεία', sub: 'Justice, ideal city, philosopher-kings', available: true,
           passages: [
-            { id: 1, title: 'Book I: Justice Defined', text: 'May I beg you to settle what you mean by justice, for you say that justice is speaking truth and paying back what one owes.', duration: '30s' }
+
+            { id: 1, title: 'Book X: Myth of Er, introduction',
+              text: 'May I beg you to settle what you mean by justice, for you say that justice is speaking truth and paying back what one owes.',
+              duration: '2min 30s',
+              audioFile: 'republic_b10_myth-of-er_intro_by_Plato.mp3'
+            },
+
+            { id: 2, title: 'Book X: Myth of Er, part 1',
+              text: 'May I beg you to settle what you mean by justice, for you say that justice is speaking truth and paying back what one owes.',
+              duration: '1min 20s',
+              audioFile: 'republic_b10_myth-of-er_p1_by_Plato.mp3'
+            },
+
+            { id: 3, title: 'Book X: Myth of Er, part 2',
+              text: 'May I beg you to settle what you mean by justice, for you say that justice is speaking truth and paying back what one owes.',
+              duration: '3min 40s',
+              audioFile: 'republic_b10_myth-of-er_p2_by_Plato.mp3'
+            },
+
+            { id: 4, title: 'Book X: Myth of Er, part 3',
+              text: 'May I beg you to settle what you mean by justice, for you say that justice is speaking truth and paying back what one owes.',
+              duration: '3min 05s',
+              audioFile: 'republic_b10_myth-of-er_p3_by_Plato.mp3'
+            },
+
+            { id: 5, title: 'Book X: Myth of Er, part 4',
+              text: 'May I beg you to settle what you mean by justice, for you say that justice is speaking truth and paying back what one owes.',
+              duration: '15 min 55s',
+              audioFile: 'republic_b10_myth-of-er_p4_by_Plato.mp3'
+            },
+
+            { id: 5, title: 'Book X: Myth of Er, introduction',
+              text: 'May I beg you to settle what you mean by justice, for you say that justice is speaking truth and paying back what one owes.',
+              duration: '4min 39s',
+              audioFile: 'republic_b10_myth-of-er_p5_by_Plato.mp3'
+            }
+
           ]
         }
       ]
@@ -825,21 +872,19 @@ function renderSchool(sid) {
 function renderPhil(sid, pid) {
   console.log('[Deep Voice] Render Phil:', sid, pid);
 
-  // Auto-find school if sid is missing
-  if (!sid) {
-    for (const [schoolId, school] of Object.entries(DEEPVOICE_DATA.schools)) {
-      if (school.philosophers.includes(pid)) {
-        sid = schoolId;
-        break;
-      }
-    }
-  }
-
-  const s = DEEPVOICE_DATA.schools[sid];
   const p = DEEPVOICE_DATA.philosophers[pid];
-
   if (!p) {
     console.error('[Deep Voice] Philosopher not found:', pid);
+    return;
+  }
+
+  // Auto-find school if sid is missing or not a real school
+  if (!sid || !DEEPVOICE_DATA.schools[sid]) {
+    sid = findSchoolForPhilosopher(pid);
+  }
+  const s = DEEPVOICE_DATA.schools[sid];
+  if (!s) {
+    console.error('[Deep Voice] No school contains philosopher:', pid);
     return;
   }
 
@@ -877,12 +922,25 @@ function renderPhil(sid, pid) {
 /* === CORE FEATURE B: AUDIO PLAYER INTEGRATION === */
 function renderBook(sid, pid, bid) {
   console.log('[Deep Voice] Render Book:', sid, pid, bid);
-  const s = DEEPVOICE_DATA.schools[sid];
-  const p = DEEPVOICE_DATA.philosophers[pid];
-  const b = p.books.find(book => book.id === bid);
 
-  if (!p || !s) {
-    console.error('[Deep Voice] Philosopher or School not found:', sid, pid);
+  const p = DEEPVOICE_DATA.philosophers[pid];
+  if (!p) {
+    console.error('[Deep Voice] Philosopher not found:', pid);
+    return;
+  }
+
+  if (!sid || !DEEPVOICE_DATA.schools[sid]) {
+    sid = findSchoolForPhilosopher(pid);
+  }
+  const s = DEEPVOICE_DATA.schools[sid];
+  if (!s) {
+    console.error('[Deep Voice] No school contains philosopher:', pid);
+    return;
+  }
+
+  const b = p.books.find(book => book.id === bid);
+  if (!b) {
+    console.error('[Deep Voice] Book not found:', bid);
     return;
   }
 
@@ -1004,7 +1062,7 @@ function closeSocraticModal() {
 
 function navigateToApology() {
   closeSocraticModal();
-  navigateTo({ t: 'book', s: 'stoicism', p: 'plato', b: 'apology' });
+  navigateTo({ t: 'book', s: 'politics', p: 'plato', b: 'apology' });
   showToast('Opening Apology of Socrates...');
 }
 
