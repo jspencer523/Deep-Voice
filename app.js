@@ -152,7 +152,9 @@ const DEEPVOICE_DATA = {
             { id: 1, title: 'Book X: Myth of Er, introduction',
               text: 'May I beg you to settle what you mean by justice, for you say that justice is speaking truth and paying back what one owes.',
               duration: '2min 30s',
-              audioFile: 'republic_b10_myth-of-er_intro_by_Plato.mp3'
+              audioFile: 'republic_b10_myth-of-er_intro_by_Plato.mp3',
+              imageUrl: 'republic_b10_myth-of-er_p1.png'
+
             },
 
             { id: 2, title: 'Book X: Myth of Er, part 1',
@@ -164,25 +166,29 @@ const DEEPVOICE_DATA = {
             { id: 3, title: 'Book X: Myth of Er, part 2',
               text: 'May I beg you to settle what you mean by justice, for you say that justice is speaking truth and paying back what one owes.',
               duration: '3min 40s',
-              audioFile: 'republic_b10_myth-of-er_p2_by_Plato.mp3'
+              audioFile: 'republic_b10_myth-of-er_p2_by_Plato.mp3',
+              imageUrl: 'republic_b10_myth-of-er_p2.png'
             },
 
             { id: 4, title: 'Book X: Myth of Er, part 3',
               text: 'May I beg you to settle what you mean by justice, for you say that justice is speaking truth and paying back what one owes.',
               duration: '3min 05s',
-              audioFile: 'republic_b10_myth-of-er_p3_by_Plato.mp3'
+              audioFile: 'republic_b10_myth-of-er_p3_by_Plato.mp3',
+              imageUrl: 'republic_b10_myth-of-er_p3.png'
             },
 
             { id: 5, title: 'Book X: Myth of Er, part 4',
               text: 'May I beg you to settle what you mean by justice, for you say that justice is speaking truth and paying back what one owes.',
               duration: '15 min 55s',
-              audioFile: 'republic_b10_myth-of-er_p4_by_Plato.mp3'
+              audioFile: 'republic_b10_myth-of-er_p4_by_Plato.mp3',
+              imageUrl: 'republic_b10_myth-of-er_p4.png'
             },
 
-            { id: 5, title: 'Book X: Myth of Er, introduction',
+            { id: 5, title: 'Book X: Myth of Er, part 5',
               text: 'May I beg you to settle what you mean by justice, for you say that justice is speaking truth and paying back what one owes.',
               duration: '4min 39s',
-              audioFile: 'republic_b10_myth-of-er_p5_by_Plato.mp3'
+              audioFile: 'republic_b10_myth-of-er_p5_by_Plato.mp3',
+              imageUrl: 'republic_b10_myth-of-er_p5.png'
             }
 
           ]
